@@ -1,3 +1,3 @@
 Welcome to the muroa wiki!
 
-[Technical HOWTOS](tech_HOWTOS)
+[Technical HOWTOS](Technical-HOWTOS)
