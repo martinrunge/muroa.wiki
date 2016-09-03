@@ -8,7 +8,7 @@ three hosts involved: development host, package server, RaspberryPi
     mkdir -p ~/package-building/deb/`
 
 
-2) On the development host:
+2) On the RaspberryPi:
 
 add the following variables to you .bashrc:
 
@@ -20,4 +20,9 @@ add the following variables to you .bashrc:
     DEBSIGN_KEYID=5FBF5DA1
     export DEBEMAIL DEBFULLNAME DEBSIGN_KEYID
     EOF
-    
+   
+create the package skeleton in a directory, that is accessible from all three hosts (NFS mount)
+ 
+    dh_make -p muroad_0.6.0 -s -c gpl3
+
+
