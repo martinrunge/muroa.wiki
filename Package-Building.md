@@ -37,11 +37,12 @@ add the following variables to you .bashrc:
 
 make the NFS exports mountable by user:
 
-   sudo cat <<EOF >> /etc/fstab
-   
-   # mount NFS shares from development host for package building
-   t530:/home/martin/raspirepo  /home/pi/raspirepo  nfs4 defaults,user   0  0
-   t530:/home/martin/git/muroa  /home/pi/git/muroa  nfs4 defaults,user,exec   0  0 
+    sudo cat <<EOF >> /etc/fstab
+    
+    # mount NFS shares from development host for package building
+    t530:/home/martin/raspirepo  /home/pi/raspirepo  nfs4 defaults,user   0  0
+    t530:/home/martin/git/muroa  /home/pi/git/muroa  nfs4 defaults,user,exec   0  0 
+    EOF
 
    
 
