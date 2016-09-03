@@ -7,7 +7,7 @@ two hosts involved: development host and RaspberryPi
     mkdir ~/raspirepo
     mkdir ~/git
     cd ~/git
-    git clone 
+    git clone git@github.com:martinrunge/muroa.git
     
     sudo apt-get install nfs-kernel-server
     
@@ -17,6 +17,8 @@ two hosts involved: development host and RaspberryPi
     ${HOME}/raspirepo    192.168.13.0/24(rw,sync,subtree_check)
     ${HOME}/git/muroa    192.168.13.0/24(rw,sync,subtree_check)
     EOF
+
+    sudo exportfs -a
     
 
 
@@ -32,9 +34,15 @@ add the following variables to you .bashrc:
     DEBSIGN_KEYID=5FBF5DA1
     export DEBEMAIL DEBFULLNAME DEBSIGN_KEYID
     EOF
+
+make the NFS exports mountable by user:
+
+   sudo cat <<EOF >> /etc/fstab
    
-create the package skeleton in a directory, that is accessible from all three hosts (NFS mount)
- 
-    dh_make -p muroad_0.6.0 -s -n -c gpl3
+   # mount NFS shares from development host for package building
+   t530:/home/martin/raspirepo  /home/pi/raspirepo  nfs4 defaults,user   0  0
+   t530:/home/martin/git/muroa  /home/pi/git/muroa  nfs4 defaults,user,exec   0  0 
+
+   
 
 
