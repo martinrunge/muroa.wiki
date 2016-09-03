@@ -23,6 +23,6 @@ add the following variables to you .bashrc:
    
 create the package skeleton in a directory, that is accessible from all three hosts (NFS mount)
  
-    dh_make -p muroad_0.6.0 -s -c gpl3
+    dh_make -p muroad_0.6.0 -s -n -c gpl3
 
 
