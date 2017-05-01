@@ -4,22 +4,21 @@ two hosts involved: development host and RaspberryPi
 
 1) On the developmnet host:
 
-    mkdir ~/raspirepo
-    mkdir ~/git
-    cd ~/git
-    git clone git@github.com:martinrunge/muroa.git
-    
-    sudo apt-get install nfs-kernel-server
-    
-    sudo cat <<EOF >> /etc/exports
-    
-    # Exports needed to build Debian packages for RaspberryPi. Insert your name
-    ${HOME}/raspirepo    192.168.13.0/24(rw,sync,subtree_check)
-    ${HOME}/git/muroa    192.168.13.0/24(rw,sync,subtree_check)
-    EOF
-
-    sudo exportfs -a
-    
+     mkdir ~/raspirepo
+     mkdir ~/git
+     cd ~/git
+     git clone git@github.com:martinrunge/muroa.git
+     
+     sudo apt-get install nfs-kernel-server
+     
+     sudo cat <<EOF >> /etc/exports
+     
+     # Exports needed to build Debian packages for RaspberryPi. Insert your name
+     ${HOME}/raspirepo    192.168.13.0/24(rw,sync,subtree_check)
+     ${HOME}/git/muroa    192.168.13.0/24(rw,sync,subtree_check)
+     EOF
+ 
+     sudo exportfs -a
 
 
 2) On the RaspberryPi:
