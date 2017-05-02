@@ -4,6 +4,8 @@ two hosts involved: development host and RaspberryPi
 
 1) On the developmnet host:
 
+copy and paste the following into a terminal
+
 
      mkdir ~/raspirepo
      mkdir ~/git
