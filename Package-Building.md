@@ -4,6 +4,7 @@ two hosts involved: development host and RaspberryPi
 
 1) On the developmnet host:
 
+
      mkdir ~/raspirepo
      mkdir ~/git
      cd ~/git
