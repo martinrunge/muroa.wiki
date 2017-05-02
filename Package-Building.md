@@ -54,5 +54,5 @@ Build muroa on the development host:
 
     mkdir ~/git/muroa/release_arm
     cd ~/git/muroa/release_arm
-     cmake -DCMAKE_TOOLCHAIN_FILE=../aux/cmake/arm-raspi-jessy.cmake  -DCMAKE_BUILD_TYPE=Release -Dmuroad=yes -Dmsessiond=no -Dmqtclient=no  ..
+     cmake -DCMAKE_TOOLCHAIN_FILE=../aux/cmake/arm-raspi-jessy.cmake  -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -Dmuroad=yes -Dmsessiond=no -Dmqtclient=no  ..
     ../aux/scripts/deploy2dpkg.sh
