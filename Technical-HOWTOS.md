@@ -1,7 +1,36 @@
 ## Building a cross toolchain for RaspberryPi's Raspbian distribution
+current version: Debian Stretch
+
+Use crosstool-ng 1.23.0 to build a cross compiler. I assume you install the cross toolchain to $HOME/x-tools-stretch:
+
+
+Download crosstool-ng:
+```
+mkdir -p ~/Downloads
+cd ~/Downloads
+wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.23.0.tar.bz2
+```
+unpack, configure and build it:
+```
+tar -xjf crosstool-ng-1.23.0.tar.bz2
+cd crosstool-ng-1.23.0
+./configure --prefix=$HOME/Downloads/ct-ng-build
+make && make install
+```
+If all went well, ct-ng is now installed in $HOME/Downloads/ct-ng-build/. Now you can continue to build a cross toolchain with it. Use this .config file to get all the config settings match Raspbian Stretch: 
+```
+cd $HOME/Downloads/ct-ng-build
+wget .config
+bin/ct-ng oldconfig
+bin/ct-ng build
+```
+
+
+
+
 ### Sync the raspi's sysroot into the cross toolchain
 
-
+This step adds many (most) libraries and header files installed on the Pi to the cross toolchain, so you can use them in a cross build.
 
 ```bash
 cd ~/x-tools/arm-unknown-linux-gnueabihf/arm-unknown-linux-gnueabihf/sysroot
