@@ -1,5 +1,7 @@
 current version: Debian Stretch
 
+## Build a cross compiler
+
 Use crosstool-ng 1.23.0 to build a cross compiler. I assume you install the cross toolchain to $HOME/x-tools-stretch:
 
 Download crosstool-ng:
@@ -29,7 +31,7 @@ Larger projects will probably make use of many additional libraries like Qt, gtk
 
 Next, sync all these additional libraries from a Raspberry Pi running Raspbian Stretch into your cross toolchain and you will be able to use them in a cross build.
 
-### Sync the raspi's sysroot into the cross toolchain
+## Sync the raspi's sysroot into the cross toolchain
 
 This step adds many (most) libraries and header files installed on the Pi to the cross toolchain, so you can use them in a cross build.
 
@@ -71,7 +73,7 @@ cat etc/ld.so.conf.d/* >> etc/ld.so.conf
 ```
 
 
-### Trouble shooting
+## Trouble shooting
 
 If the cross toolchains version does not exactly match Raspbian's version, you can get curious errors when cross compiling, like the following:
 
