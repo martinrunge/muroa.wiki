@@ -5,28 +5,31 @@ Use crosstool-ng 1.23.0 to build a cross compiler. I assume you install the cros
 
 
 Download crosstool-ng:
-```
+```bash
 mkdir -p ~/Downloads
 cd ~/Downloads
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.23.0.tar.bz2
 ```
 unpack, configure and build it:
-```
+```bash
 tar -xjf crosstool-ng-1.23.0.tar.bz2
 cd crosstool-ng-1.23.0
 ./configure --prefix=$HOME/Downloads/ct-ng-build
 make && make install
 ```
-If all went well, ct-ng is now installed in $HOME/Downloads/ct-ng-build/. Now you can continue to build a cross toolchain with it. Use this .config file to get all the config settings match Raspbian Stretch: 
-```
+If all went well, ct-ng is now installed in $HOME/Downloads/ct-ng-build/. Now you can continue to build a cross toolchain with it. Use this [.config](https://github.com/martinrunge/muroa/blob/master/aux/scripts/ct-ng-defconfig-raspbian-stretch) file to get all the config settings match Raspbian Stretch: 
+```bash
 cd $HOME/Downloads/ct-ng-build
-wget .config
+wget https://github.com/martinrunge/muroa/blob/master/aux/scripts/ct-ng-defconfig-raspbian-stretch
+mv ct-ng-defconfig-raspbian-stretch .config
 bin/ct-ng oldconfig
 bin/ct-ng build
 ```
+This will take about 1h on a fast machine. 
+When finished successfully, you will have a cross compiler installed in ```$HOME/x-tools-stretch/arm-unknown-linux-gnueabihf/bin```, that is already suited to build small "hello world" like programs for the Raspberry Pi (Raspbian Stretch), that only use the standard libraries like glibc and libstdc++.
+Larger projects will probably make use of many additional libraries like Qt, gtk, boost, ffmpeg and so on. 
 
-
-
+Next, sync all these additional libraries from a Raspberry Pi running Raspbian Stretch into your cross toolchain and you will be able to use them in a cross build.
 
 ### Sync the raspi's sysroot into the cross toolchain
 
@@ -65,10 +68,14 @@ pi@<raspi-hostname>:/* .
 cat etc/ld.so.conf.d/* >> etc/ld.so.conf
 
 #  any symlinks that pointed to absolute paths on the target need to become relative seen from sysroot
+#  get the scipt from here https://github.com/martinrunge/muroa/blob/master/aux/scripts/adoptsymlinks.py
 ~/bin/adoptsymlinks -s $(pwd)
 ```
 
 
+### Trouble shooting
+
+If the cross toolchains version does not exactly match Raspbian's version, you can get curious errors when cross compiling, like the following:
 
 Getting a strange link error when using the Linareo ARM Cross toolchain from [https://github.com/raspberrypi/tools](https://github.com/raspberrypi/tools) to link against boost libraries copied from RaspberryPi:
 
