@@ -1,8 +1,6 @@
-## Building a cross toolchain for RaspberryPi's Raspbian distribution
 current version: Debian Stretch
 
 Use crosstool-ng 1.23.0 to build a cross compiler. I assume you install the cross toolchain to $HOME/x-tools-stretch:
-
 
 Download crosstool-ng:
 ```bash
