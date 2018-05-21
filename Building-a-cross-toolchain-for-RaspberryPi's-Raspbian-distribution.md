@@ -36,7 +36,7 @@ Next, sync all these additional libraries from a Raspberry Pi running Raspbian S
 This step adds many (most) libraries and header files installed on the Pi to the cross toolchain, so you can use them in a cross build.
 
 ```bash
-cd ~/x-tools/arm-unknown-linux-gnueabihf/arm-unknown-linux-gnueabihf/sysroot
+cd ~/x-tools-stretch/arm-unknown-linux-gnueabihf/arm-unknown-linux-gnueabihf/sysroot
 rsync -rav \
 --include='/usr' \--exclude='/usr/bin' \
 --include='/usr/include/***' \
